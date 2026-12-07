@@ -1,0 +1,25 @@
+/* Generated transparent scroll: nine-slice keeps rollers and end caps undistorted.
+   All typography and controls remain live HTML above this decoration. */
+#paper{top:22px;right:20px;width:clamp(250px,16.2vw,284px);padding:29px 31px 25px;background:none;border:0;box-shadow:none;border-radius:0;--notebook-ink:#392b1d;--notebook-muted:#65513b}
+#paper::before{content:'';position:absolute;inset:0;z-index:-1;border:16px solid transparent;border-left-width:20px;border-right-width:20px;border-image-source:url('/ui/notebook-scroll.png');border-image-slice:65 82 65 82 fill;border-image-repeat:stretch;background:none;opacity:1;filter:drop-shadow(1px 5px 6px #170d0870);pointer-events:none}
+#paper::after,.scroll-roller{display:none}
+#paper .paper-heading{padding-top:5px;padding-bottom:11px}
+#paper .paper-heading h1{font-size:23px;color:#352719}
+#paper .paper-footer{padding-top:6px}
+#paper .motif-card textarea{border:1px solid #92734d66;background:#fff7e333;outline-offset:2px}
+#paper.collapsed{padding:22px 31px 21px}
+#paper.collapsed .paper-heading{padding-top:0;min-height:32px}
+@media(max-width:520px){#paper{top:16px;right:12px;width:238px;padding:26px 28px 22px}#paper .paper-heading h1{font-size:22px}#paper.collapsed{padding:21px 28px 20px}}
+
+@font-face{font-family:NotebookSong;src:local('SimSun'),local('宋体');font-style:normal;font-weight:400;font-display:swap}
+#paper{--song:NotebookSong,'SimSun','宋体','Songti SC','STSong',serif;--notebook-font:var(--song)}
+#paper,#paper :is(h1,h2,h3,p,small,input,textarea,button,span){font-family:var(--song)!important;font-weight:400}
+#paper .paper-footer{padding-top:11px}
+#paper .paper-footer #export{position:relative;width:100%;min-height:44px;gap:9px;padding:8px 14px;border:1px solid #997344;border-radius:2px;background:linear-gradient(180deg,#ac6f2820,#9452240a);box-shadow:inset 0 0 0 3px #fff4d72b;color:#694020;font-size:16px;letter-spacing:.12em;text-indent:0;transition:background .15s,color .15s,border-color .15s}
+#paper #export::before,#paper #export::after{content:'';position:absolute;width:5px;height:5px;top:50%;margin-top:-3px;border:1px solid #a27a45;transform:rotate(45deg);background:#e5cc9f;pointer-events:none}
+#paper #export::before{left:-3px}#paper #export::after{right:-3px}
+#paper #export .generate-ornament{width:21px;height:21px;color:#986332;flex:none}
+#paper #export .generate-ornament svg{width:100%;height:100%}
+#paper .paper-footer #export:hover:not(:disabled){background:#a968242e;border-color:#88552e;color:#75351f}
+#paper .paper-footer #export:active:not(:disabled){background:#9d64243b}
+#paper .paper-footer #export:disabled{opacity:.48}

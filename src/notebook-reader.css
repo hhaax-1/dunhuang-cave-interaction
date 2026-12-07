@@ -1,0 +1,40 @@
+#notebook-reader {
+  margin: 0; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  padding: 0; border: 0; background: transparent; overflow: hidden;
+  color: #573a25; font-family: NotebookSong, SimSun, '宋体', serif;
+}
+#notebook-reader[open] { display: grid; place-items: center; }
+#notebook-reader::backdrop { background: transparent; }
+.reader-scroll {
+  position: relative; width: min(var(--reader-width), 96vw); height: min(calc(var(--reader-width)*.80), 76vw, 82dvh);
+  container-type: size;
+  filter: drop-shadow(1px 7px 11px #130e0ba0);
+}
+.reader-sheet, .reader-rod { position: absolute; inset: 0; }
+/* All three slices sample the same rotated photograph. Omit the hanging cord
+   above the upper roller when the hanging scroll becomes a handscroll. */
+.reader-sheet::before, .reader-rod::before {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg);
+  background: url('/ui/approved-brown-scroll.png') center bottom / 100% 112% no-repeat;
+  pointer-events: none;
+}
+.reader-rod { pointer-events: none; }
+.reader-rod.left { clip-path: inset(0 92% 0 0); }
+.reader-rod.right { clip-path: inset(0 0 0 93.5%); }
+.reader-ink { position: absolute; inset: 12% 20% 12% 16%; display: flex; flex-direction: column; }
+.reader-ink header { position: relative; border-bottom: 1px solid #80664870; padding-bottom: 9px; }
+.reader-ink h2 { text-align: center; margin: 0; font: 600 clamp(21px,2vw,29px)/1.3 NotebookSong,SimSun,serif; letter-spacing: .1em; }
+.reader-ink header button { position: absolute; right: 0; top: 0; height: 34px; width: 34px; font: 24px/1 serif; color: inherit; }
+.reader-items { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 3px 4px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; align-content: start; scrollbar-width: thin; scrollbar-color: #85684f66 transparent; }
+.reader-items:not(:has(figure)) { display: block; text-align: center; }
+@media (max-width: 520px) { .reader-items { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; } }
+.reader-items figure { min-width: 0; margin: 0; text-align: center; }
+.reader-items img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
+.reader-items figcaption { margin-top: 6px; overflow-wrap: anywhere; }
+.reader-items p { margin: 3px 0; font-size: .85em; overflow-wrap: anywhere; white-space: pre-wrap; }
+#paper.reader-rolling .scroll-roller-bottom {
+  display: block; inset: auto 0 0; height: 7%; border: 0; box-shadow: none;
+  background: url('/ui/approved-brown-scroll.png') center bottom / 100% auto no-repeat;
+}
+#paper.reader-rolling .scroll-roller-bottom::before,#paper.reader-rolling .scroll-roller-bottom::after { display: none; }

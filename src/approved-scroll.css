@@ -1,0 +1,38 @@
+/* Measurements from the approved 751 × 1014 scroll, including hanging cord.
+   Two visible rows; additional motifs scroll inside the same paper field. */
+#paper{--scroll-width:clamp(284px,18vw,320px);--song:NotebookSong,'SimSun','宋体','Songti SC','STSong',serif;--notebook-ink:#573a25;--notebook-muted:#806348;width:var(--scroll-width);height:calc(var(--scroll-width)*1.333333);max-height:none;min-height:0;top:14px;right:18px;padding:calc(var(--scroll-width)*.355) calc(var(--scroll-width)*.13) calc(var(--scroll-width)*.155);background:none;box-shadow:none;border:0;color:var(--notebook-ink)}
+#paper::before{inset:0;border:0;border-image:none;background:url('/ui/approved-brown-scroll.png') center/100% 100% no-repeat;opacity:1;filter:drop-shadow(1px 5px 5px #0b090755)}
+#paper .paper-heading{height:calc(var(--scroll-width)*.158);min-height:0;flex:none;padding:0 0 calc(var(--scroll-width)*.025);margin:0;justify-content:center;border-bottom:1px solid #8b694b80}
+#paper .paper-heading h1{font-size:calc(var(--scroll-width)*.093);font-weight:600;line-height:1.25;letter-spacing:.055em;text-indent:0;color:#573a25}
+#paper .paper-heading h1,#paper .motif-name,#paper .paper-footer #export{font-synthesis:weight}
+#paper #fold{width:28px;height:28px;right:-5px;top:calc(var(--scroll-width)*.025);padding:6px;color:#573a25}
+#paper #fold svg{width:16px;height:16px;stroke-width:1.8}
+#paper #paper-content{flex:1;min-height:0}
+#paper #collection{flex:1;min-height:0;max-height:none;padding:0;scrollbar-width:thin;scrollbar-color:#7a72654d transparent}
+#paper .motif-card{grid-template-columns:calc(var(--scroll-width)*.20) minmax(0,1fr) 16px;column-gap:calc(var(--scroll-width)*.04);min-height:calc(var(--scroll-width)*.232);height:auto;padding:calc(var(--scroll-width)*.022) 0;align-items:center;border-bottom:1px solid #8b694b60}
+#paper .motif-card:last-child{border-bottom:0}
+#paper .specimen{padding:0;align-self:center}#paper .specimen img{width:100%;height:calc(var(--scroll-width)*.185);object-fit:cover;background:#b6aa9226;border-radius:0}
+#paper .specimen-details{padding:0;align-self:center}
+#paper .motif-name{padding:0;margin:0;background:none;color:#573a25;font-size:calc(var(--scroll-width)*.057);font-weight:600;line-height:1.5;letter-spacing:.015em;border-radius:0}
+#paper .note-toggle{padding:0;min-height:24px;font-size:calc(var(--scroll-width)*.043);line-height:1.7;color:#806348;letter-spacing:.02em}
+#paper .remove{width:24px;height:30px;padding:5px;align-self:center;justify-self:end;margin:0;top:0;color:#65462e}
+#paper .remove svg{width:14px;height:14px}
+#paper .note-toggle svg,#paper .specimen-details small{display:none}
+#paper .motif-card textarea{height:58px;font-size:13px;margin-top:5px;line-height:1.65;color:#573a25}
+#paper .paper-footer{height:calc(var(--scroll-width)*.19);flex:none;padding:0;margin:0;align-items:center;border-top:1px solid #8b694b70}
+#paper .paper-footer #export{width:100%;height:100%;min-height:0;padding:0;gap:0;display:flex;justify-content:center;align-items:center;border:0;border-radius:0;box-shadow:none;background:none;color:#573a25;font-size:calc(var(--scroll-width)*.061);font-weight:600;letter-spacing:.035em;text-indent:0;overflow:visible}
+#paper #export .generate-ornament{display:none}
+#paper .paper-footer #export>span:last-child{font-weight:600;font-synthesis:weight}
+#paper #export::before,#paper #export::after{content:'';position:absolute;top:50%;width:calc(var(--scroll-width)*.19);height:14px;margin-top:-7px;border:0;border-radius:0;transform:none;background:url('/ui/scroll-knot.svg') center/100% 100% no-repeat;pointer-events:none}
+#paper #export::before{left:0}#paper #export::after{right:0;transform:scaleX(-1)}
+#paper .paper-footer #export:hover:not(:disabled),#paper .paper-footer #export:active:not(:disabled){background:none;color:#7c5437;border:0;box-shadow:none}
+#paper .paper-footer #export:disabled{opacity:.48}
+#paper .empty{min-height:0;padding:12px 0;justify-content:center}#paper .empty-flower{display:none}#paper .empty h2{font-size:16px;margin-bottom:8px}#paper .empty p{font-size:12px}#paper .empty small{display:none}
+/* Collapse the contents while preserving the approved asset's top/bottom details. */
+#paper.collapsed{height:calc(var(--scroll-width)*.67);padding:calc(var(--scroll-width)*.355) calc(var(--scroll-width)*.13) calc(var(--scroll-width)*.155)}
+#paper.collapsed::before{background:none;border-style:solid;border-color:transparent;border-width:calc(var(--scroll-width)*.33) calc(var(--scroll-width)*.115) calc(var(--scroll-width)*.15);border-image:url('/ui/approved-brown-scroll.png') 360 125 165 fill stretch}
+#paper.collapsed .paper-heading{height:calc(var(--scroll-width)*.158);padding:0;border:0}
+@media(max-width:520px){#paper{--scroll-width:260px;top:8px;right:8px}#paper .paper-heading h1{font-size:calc(var(--scroll-width)*.093)}}
+@media(max-height:600px) and (min-width:521px){#paper{--scroll-width:260px;top:6px}}
+
+#paper .empty h2,#paper .empty p,#paper .empty small{color:var(--notebook-muted)}

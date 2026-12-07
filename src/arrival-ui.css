@@ -1,0 +1,36 @@
+/* One coordinated entrance: rail, unrolling paper, then ink. All rules are
+   temporary, so notebook folding and drawing opacity keep their own behavior. */
+.ui-arriving :is(.bottom-rail,.views,.tools){
+ animation:arrival-rail 720ms cubic-bezier(.22,1,.36,1) 120ms both;
+}
+.ui-arriving #paper{
+ pointer-events:none;
+ animation:arrival-paper 240ms ease-out 340ms both;
+}
+.ui-arriving #paper::before{
+ animation:arrival-unroll 1050ms cubic-bezier(.45,0,.2,1) 440ms both;
+}
+/* Reuse the exact lower roller pixels from the approved asset as it descends. */
+.ui-arriving #paper .scroll-roller-bottom{
+ display:block;left:0;right:0;bottom:0;top:auto;
+ height:calc(var(--scroll-width)*1.333333*.07);
+ border:0;border-radius:0;box-shadow:none;z-index:3;
+ background:url('/ui/approved-brown-scroll.png') center bottom / var(--scroll-width) calc(var(--scroll-width)*1.333333) no-repeat;
+ animation:arrival-roller 1050ms cubic-bezier(.45,0,.2,1) 440ms both;
+}
+.ui-arriving #paper .scroll-roller-bottom::before,
+.ui-arriving #paper .scroll-roller-bottom::after{display:none}
+.ui-arriving #paper .paper-heading{animation:arrival-ink 380ms ease-out 1500ms both}
+.ui-arriving #paper #collection{animation:arrival-ink 420ms ease-out 1600ms both}
+.ui-arriving #paper .paper-footer{animation:arrival-ink 420ms ease-out 1700ms both}
+@keyframes arrival-rail{from{translate:0 110px;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes arrival-paper{from{opacity:0}to{opacity:1}}
+@keyframes arrival-unroll{from{clip-path:inset(0 0 82% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes arrival-roller{from{translate:0 calc(var(--scroll-width)*1.333333*-.82)}to{translate:0 0}}
+@keyframes arrival-ink{from{opacity:0;translate:0 4px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){
+ .ui-arriving :is(.bottom-rail,.views,.tools,#paper),
+ .ui-arriving #paper::before,
+ .ui-arriving #paper :is(.scroll-roller-bottom,.paper-heading,#collection,.paper-footer){animation:none}
+ .ui-arriving #paper .scroll-roller-bottom{display:none}
+}

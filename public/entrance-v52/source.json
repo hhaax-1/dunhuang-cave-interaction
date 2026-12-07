@@ -1,0 +1,46 @@
+{
+  "source": "mogao-dressing-v43",
+  "sourceSha256": "54e7ffcc937abffb3df535c0172d1ebc7899e1acd1275962076f7eaaa9cb1f96",
+  "resolution": [
+    3840,
+    2160
+  ],
+  "samples": 128,
+  "adaptiveThreshold": 0.02,
+  "frames": 288,
+  "fps": 24,
+  "duration": 12,
+  "endpoint": {
+    "frame": 288,
+    "time": 11.958333333333334,
+    "position": [
+      0.0,
+      5.785,
+      3.85
+    ],
+    "yaw": 0.0,
+    "pitch": 0.23,
+    "lens": 14.0
+  },
+  "stationaryHoldSeconds": 0.35,
+  "color": {
+    "view": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": -0.29999998211860657
+  },
+  "encoding": {
+    "codec": "H264",
+    "preset": "BEST",
+    "quality": "PERC_LOSSLESS"
+  },
+  "identicalEndpointFrames": [
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288
+  ]
+}

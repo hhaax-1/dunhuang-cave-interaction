@@ -1,0 +1,79 @@
+/* Type scale measured against the approved 1672 × 941 reference.
+   Prefer the installed outline Song font over SimSun's small-size bitmaps. */
+@font-face {
+  font-family: EditorSong;
+  src: local('Noto Serif SC'), local('NotoSerifSC-Regular');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+#outfit-editor {
+  --ed-font: EditorSong, 'Source Han Serif SC', '思源宋体', 'Songti SC', 'STSong', 'SimSun', '宋体', serif;
+  --ed-title: 28px;
+  --ed-section: 23px;
+  --ed-nav: 28px;
+  --ed-action: 23px;
+  --ed-body: 20px;
+  --ed-input: 18px;
+  --ed-small: 16px;
+  --ed-confirm: 26px;
+  font-family: var(--ed-font);
+  font-size: var(--ed-body);
+  font-weight: 400;
+  line-height: 1.5;
+  font-synthesis: none;
+}
+
+#outfit-editor button,
+#outfit-editor textarea,
+#outfit-editor input { font-family: var(--ed-font); font-weight: 400; }
+#outfit-editor h1,
+#outfit-editor h2 { font-size: var(--ed-title) !important; font-weight: 500; line-height: 1.4; letter-spacing: .035em; }
+#outfit-editor h3,
+#outfit-editor .editor-prompt > label { font-size: var(--ed-section); font-weight: 500; line-height: 1.45; }
+#outfit-editor .editor-main-tabs button { font-size: var(--ed-nav) !important; }
+#outfit-editor #editor-back,
+#outfit-editor #editor-save { font-size: var(--ed-action); }
+#outfit-editor .editor-genders button { font-size: var(--ed-action) !important; }
+#outfit-editor .editor-products button,
+#outfit-editor .editor-accessory-tabs button,
+#outfit-editor .editor-motifs span,
+#outfit-editor .editor-positions button,
+#outfit-editor .editor-colors button { font-size: var(--ed-body) !important; line-height: 1.5; }
+#outfit-editor .editor-stage-heading { font-size: var(--ed-action); }
+#outfit-editor .editor-stage-heading span:last-child { font-size: var(--ed-small); }
+#outfit-editor .editor-catalog-note,
+#outfit-editor .editor-preview-toolbar { font-size: var(--ed-body); }
+#outfit-editor .editor-product-caption p,
+#outfit-editor .editor-empty-motifs,
+#outfit-editor .editor-feedback,
+#outfit-editor .editor-history,
+#outfit-editor .editor-preview-message { font-size: var(--ed-small); line-height: 1.7; }
+#outfit-editor .editor-input-wrap textarea { font-size: var(--ed-input) !important; line-height: 1.6; }
+#outfit-editor .editor-input-wrap button { font-size: var(--ed-body) !important; }
+#outfit-editor #editor-clear-motif,
+#outfit-editor #editor-zoom-reset,
+#outfit-editor .editor-scale,
+#outfit-editor .editor-prompt > p { font-size: var(--ed-small) !important; }
+#outfit-editor #editor-confirm { font-size: var(--ed-confirm); line-height: 1.35; min-height: 54px; flex-shrink: 0; }
+#outfit-editor .editor-settings > *,
+#outfit-editor .editor-catalog > * { flex-shrink: 0; }
+#outfit-editor .editor-accessory-tabs { column-gap: 3px; }
+#outfit-editor .editor-accessory-tabs button { padding-inline: 7px; }
+
+@media (max-width: 1400px) {
+  #outfit-editor { --ed-title: 26px; --ed-nav: 26px; --ed-section: 22px; --ed-action: 21px; --ed-body: 18px; --ed-input: 17px; --ed-small: 14px; --ed-confirm: 24px; }
+}
+@media (max-width: 1100px) {
+  #outfit-editor { --ed-title: 24px; --ed-nav: 24px; --ed-section: 21px; --ed-action: 19px; --ed-body: 17px; }
+  #outfit-editor .editor-preview-toolbar { gap: 8px; font-size: 14px; }
+}
+@media (max-width: 600px) {
+  #outfit-editor { --ed-title: 22px; --ed-nav: 22px; --ed-section: 20px; --ed-action: 18px; --ed-body: 17px; --ed-input: 16px; --ed-small: 14px; --ed-confirm: 22px; }
+  #outfit-editor .editor-heading h1 { font-size: 19px !important; }
+  #outfit-editor #editor-back,
+  #outfit-editor #editor-save { font-size: 14px; }
+  #outfit-editor .editor-accessory-tabs button { font-size: 16px !important; padding-inline: 5px; }
+  #outfit-editor .editor-preview-toolbar { font-size: 14px; }
+}

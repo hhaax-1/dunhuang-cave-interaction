@@ -1,0 +1,1 @@
+{"name":"dunhuang-cave-interaction","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","preview":"vite preview --host 127.0.0.1"},"dependencies":{"@phosphor-icons/core":"^2.1.1","three":"^0.183.0"},"devDependencies":{"vite":"^7.3.0"}}

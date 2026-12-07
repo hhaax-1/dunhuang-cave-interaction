@@ -1,0 +1,142 @@
+/* Paper contents only. Preserve the existing sheet, frame and scene. */
+@font-face {
+  font-family: NotebookKai;
+  src: local('KaiTi'), local('楷体'), local('STKaiti'), local('Kaiti SC');
+  font-display: swap;
+}
+
+#paper {
+  --notebook-font: NotebookKai, KaiTi, STKaiti, 'Kaiti SC', 'Noto Serif CJK SC', serif;
+  --notebook-ink: #49301f;
+  --notebook-muted: #6b4b32;
+  --notebook-rule: #79533340;
+}
+
+#paper .paper-heading {
+  gap: 8px;
+  padding-bottom: 12px;
+  border-color: var(--notebook-rule);
+}
+#paper .paper-heading h1 {
+  gap: 12px;
+  color: var(--notebook-ink);
+  font: 400 28px/1.35 var(--notebook-font);
+  letter-spacing: .12em;
+}
+#paper .paper-heading h1 span {
+  font: 400 13px/1.4 Georgia, serif;
+  letter-spacing: .04em;
+  color: var(--notebook-muted);
+}
+#paper #fold { width: 44px; height: 44px; padding: 12px; }
+#paper #fold svg { width: 20px; height: 20px; }
+
+#paper #collection { padding-right: 0; }
+#paper .motif-card {
+  grid-template-columns: 76px minmax(0, 1fr) 24px;
+  column-gap: 12px;
+  align-items: start;
+  min-height: 128px;
+  padding: 20px 0 16px;
+  border-color: var(--notebook-rule);
+}
+#paper .specimen { align-self: start; padding-top: 2px; }
+#paper .specimen img { height: 72px; object-fit: contain; }
+#paper .specimen-number { margin-top: 8px; font-size: 10px; color: var(--notebook-muted); }
+#paper .specimen-details { padding: 0; }
+#paper .specimen-details h3 {
+  margin: 0 0 6px;
+  color: var(--notebook-ink);
+  font: 400 21px/1.4 var(--notebook-font);
+  letter-spacing: .04em;
+  text-wrap: pretty;
+}
+#paper .specimen-details small {
+  font: 12px/1.6 var(--notebook-font);
+  color: var(--notebook-muted);
+}
+#paper .note-toggle {
+  min-height: 44px;
+  padding: 8px 0 0;
+  gap: 6px;
+  font: 14px/1.5 var(--notebook-font);
+  color: var(--notebook-muted);
+}
+#paper .note-toggle svg { width: 13px; height: 13px; }
+#paper .note-toggle span { border: 0; padding: 0; }
+#paper .remove {
+  position: relative;
+  grid-column: 3;
+  right: auto;
+  top: 0;
+  width: 24px;
+  height: 28px;
+  padding: 6px 4px;
+  opacity: 1;
+  color: var(--notebook-muted);
+}
+#paper .remove::before { content: ''; position: absolute; inset: -8px -10px; }
+#paper .remove svg { width: 16px; height: 16px; }
+#paper .motif-card textarea {
+  height: 84px;
+  margin-top: 12px;
+  padding: 8px;
+  font: 14px/1.8 var(--notebook-font);
+  border-color: #79533377;
+  color: var(--notebook-ink);
+}
+#paper textarea::placeholder { color: var(--notebook-muted); opacity: 1; }
+
+#paper .paper-footer { padding-top: 12px; border-color: var(--notebook-rule); }
+#paper .paper-footer button {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font: 400 20px/1.5 var(--notebook-font);
+  letter-spacing: .2em;
+  text-indent: .2em;
+  color: var(--notebook-ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#paper .paper-footer button:hover { color: var(--notebook-ink); }
+#paper .paper-footer button:active { transform: none; }
+#paper button:focus-visible, #paper textarea:focus-visible {
+  outline: 2px solid #83442b;
+  outline-offset: 2px;
+}
+#paper .empty h2 { font-family: var(--notebook-font); }
+
+@media (max-width: 1250px) {
+  #paper .paper-heading h1 { font-size: 26px; gap: 8px; }
+  #paper .motif-card { grid-template-columns: 64px minmax(0, 1fr) 20px; gap: 8px; padding: 16px 0 12px; min-height: 116px; }
+  #paper .specimen img { height: 64px; }
+  #paper .specimen-details h3 { font-size: 20px; }
+}
+@media (max-width: 600px) {
+  #paper .paper-heading { padding-bottom: 8px; gap: 4px; }
+  #paper .paper-heading h1 { font-size: 24px; letter-spacing: .08em; }
+  #paper .paper-heading h1 span { font-size: 12px; }
+  #paper .motif-card { grid-template-columns: 56px minmax(0, 1fr) 16px; min-height: 108px; padding: 12px 0; }
+  #paper .specimen img { height: 56px; }
+  #paper .specimen-number { font-size: 9px; margin-top: 6px; }
+  #paper .specimen-details h3 { font-size: 18px; margin-bottom: 4px; }
+  #paper .specimen-details small { font-size: 11px; }
+  #paper .note-toggle { font-size: 13px; gap: 4px; padding-top: 4px; }
+  #paper .note-toggle svg { width: 12px; height: 12px; }
+  #paper .remove { width: 16px; padding-inline: 0; }
+  #paper .paper-footer { padding-top: 8px; }
+  #paper .paper-footer button { font-size: 19px; }
+}
+@media (max-height: 650px) and (min-width: 601px) {
+  #paper .paper-heading { padding-bottom: 8px; }
+  #paper .paper-heading h1 { font-size: 24px; gap: 8px; letter-spacing: .08em; }
+  #paper .motif-card { grid-template-columns: 56px minmax(0, 1fr) 16px; gap: 8px; padding: 12px 0; min-height: 108px; }
+  #paper .specimen img { height: 56px; }
+  #paper .specimen-details h3 { font-size: 18px; }
+  #paper .remove { width: 16px; padding-inline: 0; }
+  #paper .paper-footer { padding-top: 8px; }
+  #paper .paper-footer button { font-size: 19px; }
+}

@@ -1,0 +1,8 @@
+#travel.cinematic{animation:none;background:#17110c}
+#travel.cinematic .travel-caption{display:none}
+#travel.cinematic #travel-film{position:absolute;inset:0;object-fit:cover}
+.traveling :is(#paper,.views,.tools,.bottom-rail,#room-label){opacity:0;pointer-events:none;transition:opacity .24s ease}
+.traveling #toast{visibility:hidden}
+.travel-restoring :is(#paper,.views,.tools,.bottom-rail,#room-label){animation:travel-ui-return .35s ease-out both}
+@keyframes travel-ui-return{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.traveling :is(#paper,.views,.tools,.bottom-rail,#room-label){transition:none}.travel-restoring :is(#paper,.views,.tools,.bottom-rail,#room-label){animation:none}}

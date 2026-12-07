@@ -1,0 +1,30 @@
+:root{--song:'SimSun','Songti SC','STSong','Noto Serif CJK SC',serif;--script:var(--song);font-family:var(--song)}
+#paper{--notebook-font:var(--song);height:auto;min-height:270px;max-height:calc(100dvh - 150px);top:35px;padding:32px 30px 28px;background:#dbc29c;border:8px solid #646c51;border-image:none;box-shadow:0 12px 32px #100c0855}
+#paper::before{inset:0;background:url('/ui/kraft-paper.png') center/100% 100%;opacity:.85;filter:none}
+#paper::after{content:'';position:absolute;inset:-17px -20px;pointer-events:none;border-top:20px solid #5b3823;border-bottom:20px solid #5b3823;border-radius:8px;filter:drop-shadow(0 3px 2px #100a0870);background:linear-gradient(#b68956,#52311e 12px,#926643 19px,transparent 19px,transparent calc(100% - 19px),#b68956 calc(100% - 19px),#52311e)}
+#paper .paper-heading{position:relative;justify-content:center;padding:0 22px 12px}
+#paper .paper-heading h1{font:400 27px/1.5 var(--song);letter-spacing:.13em;text-indent:.13em}
+#paper #fold{position:absolute;right:-12px;top:-3px;font:25px serif}
+#paper #collection{max-height:55dvh;flex:initial}
+#paper .motif-card{min-height:110px;padding:15px 0;grid-template-columns:72px minmax(0,1fr) 20px;gap:12px}
+#paper .specimen img{height:76px;mix-blend-mode:normal}
+.motif-name{width:100%;min-width:0;color:var(--notebook-ink);font:19px/1.6 var(--song);background:transparent;border:0;border-bottom:1px solid transparent;padding:0;margin-bottom:3px}
+.motif-name:hover,.motif-name:focus{border-bottom-color:#79533366;outline:0}
+#paper .paper-footer button{font:20px/1.5 var(--song);min-height:44px}
+#paper .note-toggle{font:13px/1.5 var(--song);min-height:32px;padding-top:6px}
+#paper .empty{padding:24px 0 20px}#paper .empty h2{font-size:20px;margin-bottom:10px}#paper .empty p,#paper .empty small{font-family:var(--song)}#paper .empty small{margin-top:12px}#paper .empty-flower{width:42px;height:42px;margin-bottom:12px}
+#paper.collapsed{height:auto;min-height:0;padding:12px 30px}#paper.collapsed .paper-heading{padding-bottom:0}#paper.collapsed #fold{transform:rotate(180deg)}
+#paper.selecting-muted{opacity:.15;pointer-events:none;transition:opacity .2s}
+.views{height:52px;bottom:25px;width:min(600px,55vw);padding:4px 12px;left:42%;background:#292a24ec;border:1px solid #aa8957;border-radius:3px;box-shadow:0 4px 15px #0004}
+.views::before{display:none}.views button{font:18px var(--song);gap:8px;height:38px;padding:5px 12px}.views button [data-icon]{width:24px;height:24px}.views button.active{border:0;box-shadow:none;border-radius:2px;background:#74462c}
+.tools{bottom:25px;height:52px;border-radius:3px;box-shadow:0 4px 15px #0004}.tools button{font:15px var(--song)}
+#cave.box-selecting{cursor:crosshair}.selection-line{stroke:#f5d89c;stroke-width:2;stroke-dasharray:7 5;stroke-linecap:square;stroke-linejoin:miter;filter:drop-shadow(0 1px 2px #382615)}
+#box-guide,#selection-actions,#room-label{position:absolute;left:50%;transform:translateX(-50%);color:#f0dfc5;background:#30271eea;border:1px solid #b8996b88;padding:12px 22px;font:14px var(--song)}
+#box-guide{top:24px;pointer-events:none}#box-guide span{opacity:.65;font-size:12px;margin-left:18px}
+#selection-actions{bottom:95px;display:flex;gap:6px;z-index:4;padding:8px}
+#selection-actions button{padding:10px 18px;border-right:1px solid #b8996b44}#selection-actions button:last-child{border:0}#confirm-selection{background:#875230}#selection-actions button:hover{color:#fff2d9}
+#room-label{bottom:28px;border:0;background:#292a24d9;font-size:19px;letter-spacing:.15em}#room-label span{font-size:12px;opacity:.65;margin-left:20px}
+#travel{position:absolute;inset:0;z-index:12;background:#211c17;animation:travel-in .3s ease-out}#travel-film{width:100%;height:100%;object-fit:cover}.travel-caption{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 6px #000;font:17px var(--song)}.travel-caption button{padding:10px 15px;font-size:13px;border:1px solid #b8996b88;background:#30271ec9;margin:0 4px}.travel-caption p{letter-spacing:.15em}
+@keyframes travel-in{from{opacity:0}to{opacity:1}}
+@media(max-width:900px){.views{left:35%;width:65vw}.views button{font-size:15px;padding:5px}.tools{right:10px}}
+@media(max-width:600px){#paper{top:25px;right:19px;width:245px;padding:20px 18px;max-height:60dvh}#paper .paper-heading h1{font-size:24px}#paper .motif-card{grid-template-columns:54px minmax(0,1fr) 16px;gap:8px;min-height:92px}#paper .specimen img{height:58px}.motif-name{font-size:16px}#paper #collection{max-height:38dvh}.views{left:50%;bottom:18px;width:calc(100vw - 24px);height:48px}.tools{bottom:78px;height:42px}#box-guide{top:12px;white-space:nowrap;font-size:12px}#box-guide span{margin-left:8px}#selection-actions{bottom:133px;white-space:nowrap;padding:4px}#selection-actions button{font-size:13px;padding:12px}#room-label{left:14px;transform:none;bottom:25px}#room-label span{display:none}}

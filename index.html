@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#262018"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>敦煌 · 采纹</title></head>
+<body>
+  <main id="experience" aria-label="敦煌洞窟全景互动">
+    <canvas id="cave" tabindex="0" aria-label="拖动或按方向键环视；点击框选纹样后，拖动鼠标或手指框选图案"></canvas>
+    <svg id="outlines" aria-hidden="true"><defs><filter id="warm-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter></defs><g id="outline-paths"></g></svg>
+    <aside id="paper" aria-label="我的纹样收藏"><div class="scroll-roller scroll-roller-top" aria-hidden="true"></div><div class="scroll-roller scroll-roller-bottom" aria-hidden="true"></div>
+      <div class="paper-heading"><h1>纹样手记</h1><button id="fold" class="icon-button" aria-label="收起纹样手记" aria-expanded="true" data-icon="arrow-right"></button></div>
+      <div id="paper-content"><div id="collection"></div><div class="paper-footer"><button id="export" disabled title="携带已采集的纹样进入试衣间"><span class="generate-ornament" data-icon="flower-lotus" aria-hidden="true"></span><span>生成服饰</span></button></div></div>
+    </aside>
+    <div id="hint" role="tooltip" hidden></div>
+    <span id="wall-label" class="sr-only">左壁 · 楼阁经变</span>
+    <nav class="views" aria-label="转向壁画"><button data-view="left" class="active" aria-current="true"><span data-icon="flower-lotus" aria-hidden="true"></span><span>楼阁经变</span></button><button data-view="front"><span data-icon="flower-lotus" aria-hidden="true"></span><span>佛龛宝相</span></button><button data-view="right"><span data-icon="mountains" aria-hidden="true"></span><span>春山观瀑</span></button></nav>
+    <div class="bottom-rail" aria-hidden="true"></div><div class="tools"><button id="discover" aria-pressed="false" title="切换框选与环视"><span data-icon="bounding-box" aria-hidden="true"></span><span>框选纹样</span></button><button id="notebook-toggle" aria-controls="paper" title="展开纹样手记"><span data-icon="stack" aria-hidden="true"></span><span>纹样手记</span></button><button id="return-cave" hidden>返回洞窟</button><button id="fullscreen" title="全屏观看"><span data-icon="corners-out" aria-hidden="true"></span><span class="fullscreen-label">全屏</span></button></div>
+    <div id="box-guide" hidden>框选模式 · 拖动选取图案 <span>Esc 退出</span></div>
+    <div id="selection-actions" hidden role="group" aria-label="确认框选"><button id="confirm-selection">收入手记</button><button id="redraw-selection">重新框选</button><button id="cancel-selection">取消</button></div>
+    <button type="button" id="room-label" hidden aria-haspopup="false">编辑服饰</button>
+    <section id="travel" hidden aria-label="从帘幕后走入试衣间"><video id="travel-film" muted playsinline preload="none" src="/dressing-v53/enter.mp4" aria-hidden="true"></video></section>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <section id="entrance" hidden aria-label="从楼阁进入洞窟">
+      <video id="entrance-film" muted playsinline preload="auto" poster="/entrance-v52/poster.jpg" aria-hidden="true"><source src="/entrance-v52/enter.mp4" type="video/mp4"></video>
+      <div class="entry-invitation"><button id="enter-cave" disabled>步入洞窟 <span aria-hidden="true">→</span></button><p id="entry-status">正在准备高清入窟镜头…</p></div>
+      <div class="entry-progress" aria-hidden="true"></div>
+    </section>
+    <div id="loading"><span class="loading-mark">观</span><h2>入窟观画</h2><p id="load-status"></p><button id="retry" hidden>重新载入</button></div>
+  </main><script type="module" src="/src/main.js"></script>
+</body></html>
+
