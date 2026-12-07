@@ -22,7 +22,7 @@ export function createOutfitEditor({mount,onClose,onClearMotifs}){
    </aside>
    <div class="editor-stage" aria-label="搭配预览">
     <div class="editor-object"><canvas id="editor-canvas" role="img" aria-label="服饰正面效果预览"></canvas></div>
-    <div class="editor-ai-result" hidden><div class="editor-ai-result-head"><span id="editor-ai-stage">即梦设计图 · 请确认</span><button type="button" id="editor-ai-close" aria-label="返回编辑">×</button></div><img alt="即梦生成的服饰设计效果图"><div class="editor-ai-result-actions"><p>采用这张设计图生成可旋转模型</p><button type="button" id="editor-ai-3d">3D 展示</button></div></div>
+    <div class="editor-ai-result" hidden><div class="editor-ai-result-head"><span id="editor-ai-stage">即梦设计图 · 请确认</span><button type="button" id="editor-ai-close" aria-label="返回编辑">×</button></div><img alt="即梦生成的服饰设计效果图"><div class="editor-ai-result-actions"><button type="button" id="editor-ai-3d">生成3D</button></div></div>
     <div class="editor-preview-message" role="status" hidden><p></p><button type="button" id="editor-retry" hidden>重新加载</button></div>
     <div class="editor-preview-toolbar"><button type="button" id="editor-original-model" hidden>返回原模型</button><span>水平拖动 · 360°</span><div role="group" aria-label="预览缩放"><button type="button" id="editor-zoom-out" aria-label="缩小预览">−</button><button type="button" id="editor-zoom-reset" aria-label="重置缩放">100%</button><button type="button" id="editor-zoom-in" aria-label="放大预览">＋</button></div></div>
    </div>
@@ -90,7 +90,7 @@ export function createOutfitEditor({mount,onClose,onClearMotifs}){
   const focus=document.activeElement?.getAttribute('data-focus'),p=selectedProduct(state),o=options();
   root.dataset.group=state.group;root.dataset.preview=isModel()?'model':'image';
   $('.editor-preview-toolbar>span').textContent=isModel()?'水平拖动 · 360°':'正面 · 平面预览';resetModel.hidden=!isModel();
-  $('#editor-prompt-help').textContent=lastDesignByProduct.has(p.id)?'描述将修改上一张生成图；点击「3D 展示」才开始转换':'描述会连同模板与采集纹样一起生成设计图；点击「3D 展示」才开始转换';
+  $('#editor-prompt-help').textContent=lastDesignByProduct.has(p.id)?'描述将修改上一张生成图；点击「生成3D」才开始转换':'描述会连同模板与采集纹样一起生成设计图；点击「生成3D」才开始转换';
   $('#editor-original-model').hidden=!generatedModel;
   $$('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===state.group)));
   $('.editor-genders').hidden=state.group!=='clothing';$('.editor-accessory-tabs').hidden=state.group!=='accessories';
@@ -185,9 +185,9 @@ export function createOutfitEditor({mount,onClose,onClearMotifs}){
  }
  function showImagePreview(image,converting=false){
   $('.editor-ai-result img').src=image;
-  $('#editor-ai-stage').textContent=converting?'混元正在生成 3D 模型…':'即梦设计图 · 请确认';
-  $('#editor-ai-3d').textContent=converting?'正在生成 3D…':'3D 展示';
-  $('#editor-ai-3d').disabled=converting;$('#editor-ai-close').disabled=converting;
+  $('#editor-ai-stage').textContent=converting?'混元正在生成3D模型，预计5-10分钟...':'即梦设计图 · 请确认';
+  $('#editor-ai-3d').textContent=converting?'取消生成':'生成3D';
+  $('#editor-ai-3d').disabled=false;$('#editor-ai-close').disabled=converting;
   $('.editor-ai-result').hidden=false;
  }
  async function pollJob(taskId,ticket,phase){
@@ -228,22 +228,23 @@ export function createOutfitEditor({mount,onClose,onClearMotifs}){
    pendingDesign={taskId:job.taskId,productId,request,confirm,image:result.image};
    lastDesignByProduct.set(productId,{taskId:job.taskId,image:result.image});
    showImagePreview(result.image);
-   $('#editor-prompt-help').textContent='再次描述将基于这张设计图继续修改；点击「3D 展示」才开始转换';
-   feedback('设计图已生成。满意后点击「3D 展示」开始转换。');
+   $('#editor-prompt-help').textContent='再次描述将基于这张设计图继续修改；点击「生成3D」才开始转换';
+   feedback('设计图已生成。满意后点击「生成3D」开始转换。');
   }catch(error){if(ticket===aiRequest){if(error.message?.includes('上一张设计图不存在'))lastDesignByProduct.delete(productId);pendingDesign=oldDesign;if(oldDesign)showImagePreview(oldDesign.image,!!oldDesign.converting);feedback(error.message||'图片生成失败，请稍后重试',true);}}
   finally{if(ticket===aiRequest)setGenerating(false);}
  }
  async function convertDesign(){
   if(generating||!pendingDesign)return;
-  const design=pendingDesign,ticket=++aiRequest;
-  setGenerating(true,'正在生成 3D…');showImagePreview(design.image,true);
-  feedback('混元正在将设计图转换为 3D 模型，请稍候…');
+  const design=pendingDesign,ticket=++aiRequest,alreadyStarted=!!design.converting;
+  design.converting=true;design.cancelRequested=false;
+  setGenerating(true,'正在生成3D…');showImagePreview(design.image,true);
+  feedback('混元正在生成3D模型，预计5-10分钟...');
   try{
-   if(!design.converting){
-    const response=await fetch(`/api/design3d/jobs/${encodeURIComponent(design.taskId)}/convert`,{method:'POST'});
+   if(!alreadyStarted){
+    const response=await (design.submitPromise=fetch(`/api/design3d/jobs/${encodeURIComponent(design.taskId)}/convert`,{method:'POST'}));
     const submitted=await response.json();if(!response.ok)throw new Error(submitted.error||'启动 3D 转换失败');
-    design.converting=true;
    }
+   if(design.cancelRequested)return;
    const result=await pollJob(design.taskId,ticket,'model');if(!result)return;
    if(!result.model)throw new Error('混元生成完成，但没有返回 GLB 模型');
    generatedModel={productId:design.productId,url:result.model};pendingDesign=null;$('.editor-ai-result').hidden=true;
@@ -256,18 +257,31 @@ export function createOutfitEditor({mount,onClose,onClearMotifs}){
   }catch(error){if(ticket===aiRequest){if(pendingDesign){design.converting=false;showImagePreview(design.image);}feedback(error.message||'3D 转换失败，可以重试',true);}}
   finally{if(ticket===aiRequest)setGenerating(false);}
  }
+ async function cancelRemoteConversion(design){
+  const response=await fetch(`/api/design3d/jobs/${encodeURIComponent(design.taskId)}/cancel`,{method:'POST'});
+  if(!response.ok){const result=await response.json().catch(()=>({}));throw new Error(result.error||'取消生成失败');}
+ }
+ async function cancelDesign(){
+  const design=pendingDesign;if(!design?.converting)return;
+  design.cancelRequested=true;aiRequest++;
+  design.converting=false;setGenerating(false);showImagePreview(design.image);
+  $('#editor-ai-3d').disabled=true;
+  feedback('已取消本次 3D 生成；已提交的混元任务可能继续在服务端运行。');
+  try{await design.submitPromise?.catch(()=>{});await cancelRemoteConversion(design);}catch(error){if(pendingDesign===design)feedback(error.message||'取消生成失败',true);}
+  finally{if(pendingDesign===design)$('#editor-ai-3d').disabled=false;}
+ }
  $('.editor-prompt').onsubmit=e=>{
   e.preventDefault();const input=$('#editor-prompt-input'),request=input.value.trim();
   if(!request){feedback('请先输入想修改的内容；直接生成可点击「确认搭配」。',true);input.focus();return;}
   generateDesign(request);
  };
- $('#editor-ai-3d').onclick=convertDesign;
+ $('#editor-ai-3d').onclick=()=>pendingDesign?.converting?cancelDesign():convertDesign();
  $('#editor-ai-close').onclick=()=>{$('.editor-ai-result').hidden=true;feedback('已返回编辑；再次点击「确认搭配」可查看这张设计图。');};
  $('#editor-original-model').onclick=()=>{if(generating)return;generatedModel=null;$('#editor-original-model').hidden=true;$('.editor-ai-result').hidden=true;feedback('已返回原始 3D 模型。');paint();};
  $('#editor-prompt-input').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.isComposing){e.preventDefault();$('.editor-prompt').requestSubmit();}};
  $('#editor-undo').onclick=()=>{if(generating||!previous)return;state=previous;previous=null;generatedModel=null;feedback('已撤销上一步修改。');render();};
  $('#editor-confirm').onclick=()=>{
-  if(pendingDesign?.productId===selectedProduct(state).id){pendingDesign.confirm=true;showImagePreview(pendingDesign.image,!!pendingDesign.converting);feedback(pendingDesign.converting?'混元正在生成 3D 模型，请稍候…':'请先查看设计图，再决定是否进行 3D 展示。');return;}
+  if(pendingDesign?.productId===selectedProduct(state).id){pendingDesign.confirm=true;showImagePreview(pendingDesign.image,!!pendingDesign.converting);feedback(pendingDesign.converting?'混元正在生成3D模型，预计5-10分钟...':'请先查看设计图，再决定是否生成3D模型。');return;}
   if(generatedModel?.productId===selectedProduct(state).id){save(true);return;}
   if(motifs.length){generateDesign('',{confirm:true});return;}
   save(true);

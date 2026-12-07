@@ -106,6 +106,31 @@ test('first design uses current template; later edit includes previous image; 3D
  }finally{await rm(assetDir,{recursive:true,force:true});}
 });
 
+test('cancelled 3D jobs stop polling and can be started again from the design image',async()=>{
+ const assetDir=await mkdtemp(join(tmpdir(),'design3d-cancel-'));
+ let releaseWait,queries=0;
+ const middleware=createDesign3dMiddleware({ARK_API_KEY:'ark-test',HUNYUAN_API_KEY:'hy-test'},{
+  arkFactory:()=>({generate:async()=>image}),
+  hunyuanFactory:()=>({submit:async()=> 'remote-1',query:async()=>{queries++;return {status:'queued'};}}),
+  wait:()=>new Promise(resolve=>{releaseWait=resolve;}),assetDir,
+ });
+ try{
+  const submitted=await call(middleware,'POST','/api/design3d/jobs',clothing);
+  const id=submitted.body.taskId;
+  await until(middleware,id,'image-ready');
+  assert.equal((await call(middleware,'POST',`/api/design3d/jobs/${id}/convert`)).status,202);
+  await until(middleware,id,'generating-model');
+  for(let i=0;i<50&&!releaseWait;i++)await new Promise(resolve=>setTimeout(resolve,5));
+  assert.ok(releaseWait);
+  assert.equal((await call(middleware,'POST',`/api/design3d/jobs/${id}/cancel`)).body.status,'cancelled');
+  releaseWait();
+  await new Promise(resolve=>setTimeout(resolve,0));
+  assert.equal((await call(middleware,'GET',`/api/design3d/jobs/${id}`)).body.status,'cancelled');
+  assert.equal(queries,1);
+  assert.equal((await call(middleware,'POST',`/api/design3d/jobs/${id}/convert`)).status,202);
+ }finally{await rm(assetDir,{recursive:true,force:true});}
+});
+
 test('accessories omit templates and invalid requests never call Seedream',async()=>{
  let calls=0;
  const assetDir=await mkdtemp(join(tmpdir(),'design3d-validation-'));

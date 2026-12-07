@@ -24,10 +24,10 @@ async function readJson(request){
  for await(const chunk of request){raw+=chunk;if(raw.length>30_000_000)throw new Error('参考图过大，请缩小预览后重试');}
  return JSON.parse(raw);
 }
-async function downloadGlb(url,fetchImpl){
+async function downloadGlb(url,fetchImpl,signal){
  const parsed=new URL(url);
  if(parsed.protocol!=='https:'||parsed.username||parsed.password||/^(localhost|127\.|10\.|192\.168\.|169\.254\.)/i.test(parsed.hostname))throw new Error('混元返回了不安全的模型地址');
- const response=await fetchImpl(parsed,{signal:AbortSignal.timeout(180_000)});
+ const response=await fetchImpl(parsed,{signal:AbortSignal.any([AbortSignal.timeout(180_000),signal])});
  if(!response.ok)throw new Error(`模型下载失败（${response.status}）`);
  if(Number(response.headers.get('content-length'))>MAX_MODEL_BYTES)throw new Error('生成模型超过 100 MB，无法在网页预览');
  const data=Buffer.from(await response.arrayBuffer());
@@ -72,15 +72,19 @@ export function createDesign3dMiddleware(env,{
  async function convertModel(job){
   try{
    const png=await readFile(join(assetDir,`${job.id}.png`));
+   if(job.status==='cancelled')return;
    if(!png.length||png.length>MAX_IMAGE_BYTES)throw new Error('设计图无法用于 3D 转换');
    const remoteId=await hunyuan.submit(png.toString('base64'));
+   if(job.status==='cancelled')return;
    for(let attempt=0;attempt<150;attempt++){
     const result=await hunyuan.query(remoteId);
+    if(job.status==='cancelled')return;
     const status=String(result.status||'').toLowerCase();
     if(status==='completed'){
      const entry=result.data?.find(item=>String(item.type).toLowerCase()==='glb'&&item.url);
      if(!entry)throw new Error('混元任务已完成，但未提供 GLB 模型');
-     const glb=await downloadGlb(entry.url,fetchImpl);
+     const glb=await downloadGlb(entry.url,fetchImpl,job.cancelController.signal);
+     if(job.status==='cancelled')return;
      await writeFile(join(assetDir,`${job.id}.glb`),glb);
      job.model=assetUrl(job.id,'glb');
      job.status='ready';
@@ -88,9 +92,10 @@ export function createDesign3dMiddleware(env,{
     }
     if(['failed','error','cancelled','canceled'].includes(status))throw new Error(String(result.error?.message||result.message||'混元 3D 生成失败').slice(0,180));
     await wait(6000);
+    if(job.status==='cancelled')return;
    }
    throw new Error('混元 3D 生成超过 15 分钟，请稍后重试');
-  }catch(error){job.status='model-failed';job.error=error.message||'3D 生成失败';}
+  }catch(error){if(job.status!=='cancelled'){job.status='model-failed';job.error=error.message||'3D 生成失败';}}
  }
  return async(request,response,next)=>{
   const url=new URL(request.url,'http://localhost');
@@ -140,11 +145,21 @@ export function createDesign3dMiddleware(env,{
     if(!modelConfigured)return send(response,503,{error:'请在服务端配置 HUNYUAN_API_KEY'});
     const id=url.pathname.split('/')[4],job=jobs.get(id);
     if(!job)return send(response,404,{error:'任务不存在或服务已重启'});
-    if(job.status!=='image-ready'&&job.status!=='model-failed')return send(response,409,{error:'设计图尚未就绪，或 3D 转换已启动'});
+    if(!['image-ready','model-failed','cancelled'].includes(job.status))return send(response,409,{error:'设计图尚未就绪，或 3D 转换已启动'});
     if([...jobs.values()].some(other=>other.status==='generating-model'))return send(response,429,{error:'已有一项 3D 转换正在进行，请稍候'});
-    job.status='generating-model';job.error=null;
+    job.status='generating-model';job.error=null;job.cancelController=new AbortController();
     void convertModel(job);
     return send(response,202,{taskId:id});
+   }
+   if(request.method==='POST'&&/^\/api\/design3d\/jobs\/[0-9a-f-]{36}\/cancel$/.test(url.pathname)){
+    const id=url.pathname.split('/')[4],job=jobs.get(id);
+    if(!job)return send(response,404,{error:'任务不存在或服务已重启'});
+    if(job.status==='generating-model'){
+     job.status='cancelled';job.cancelController?.abort();
+     return send(response,200,{status:'cancelled'});
+    }
+    if(job.status==='cancelled'||job.status==='image-ready')return send(response,200,{status:job.status});
+    return send(response,409,{error:'当前任务无法取消'});
    }
    if(request.method==='GET'&&url.pathname.startsWith('/api/design3d/jobs/')){
     const job=jobs.get(url.pathname.slice('/api/design3d/jobs/'.length));
