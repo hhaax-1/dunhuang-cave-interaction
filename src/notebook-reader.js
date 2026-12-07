@@ -45,7 +45,9 @@ export function setupNotebookReader(getItems) {
     if (!list.childElementCount) list.textContent = '尚未采集纹样';
     list.scrollTop = 0;
     const rect = paper.getBoundingClientRect();
-    scroll.style.setProperty('--reader-width', rect.width * 2 + 'px');
+    // Extend the handscroll horizontally while keeping the existing motif card size.
+    scroll.style.setProperty('--reader-width', rect.width * 2.7 + 'px');
+    scroll.style.setProperty('--reader-height', rect.width * 1.6 + 'px');
     dialog.showModal();
     trigger.setAttribute('aria-expanded', 'true');
     const center = scroll.getBoundingClientRect();
